@@ -2,14 +2,41 @@
 // Replace the placeholder stimulus filenames with your files, keeping this folder structure.
 
 
+
 const jsPsych = initJsPsych({
   display_element: document.querySelector('#experiment-root'),
+
+  // DataPipe configuration
+  extensions: [
+    {
+      type: jsPsychExtensionPipe,
+      params: {
+        experiment_id: "w7291uYZbckx",
+        filename: () => `${subject_id}.csv`,
+
+        // Save only the two sound-response trials
+        data_string: () => jsPsych.data.get()
+          .filterCustom(row => row.sound_id !== undefined)
+          .csv()
+      }
+    }
+  ],
+
+  // Keep the existing CSV download as a backup
   on_finish: () => {
-    // Download the trial-level CSV as a participant-side backup.
-    const responseRows = jsPsych.data.get().filterCustom(row => row.sound_id !== undefined).values();
+    const responseRows = jsPsych.data.get()
+      .filterCustom(row => row.sound_id !== undefined)
+      .values();
+
     if (responseRows.length > 0) {
-      const csv = jsPsych.data.get().filterCustom(row => row.sound_id !== undefined).csv();
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const csv = jsPsych.data.get()
+        .filterCustom(row => row.sound_id !== undefined)
+        .csv();
+
+      const blob = new Blob([csv], {
+        type: 'text/csv;charset=utf-8'
+      });
+
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `movement-sonification-${participantCode || 'participant'}.csv`;
@@ -19,7 +46,12 @@ const jsPsych = initJsPsych({
   }
 });
 
+// Unique ID for each experiment session
+const subject_id = jsPsych.randomization.randomID(10);
+
+// Participant code entered by the participant
 let participantCode = '';
+
 
 // Stimulus mapping is kept in code only; labels shown to participants remain neutral.
 const movementStimuli = [
