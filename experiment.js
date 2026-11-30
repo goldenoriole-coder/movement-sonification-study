@@ -57,14 +57,16 @@ const timeline = [];
     <p id="code-error" class="note" aria-live="polite"></p>
   </section>`,
   choices: ['Continue'],
-  on_load: () => {
+    on_load: () => {
     const btn = document.querySelector('.jspsych-btn');
     btn.disabled = true;
     const input = document.querySelector('#participant-code');
-    input.addEventListener('input', () => { btn.disabled = input.value.trim().length === 0; });
+    input.addEventListener('input', () => {
+      participantCode = input.value.trim();   // save it while the input still exists
+      btn.disabled = participantCode.length === 0;
+    });
   },
   on_finish: (data) => {
-    participantCode = document.querySelector('#participant-code').value.trim();
     data.participant_id = participantCode;
   }
 });
