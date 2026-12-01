@@ -1,7 +1,31 @@
 // Movement Sonification Study — pilot build
 // Replace the placeholder stimulus filenames with your files, keeping this folder structure.
 
+// Movement Sonification Study — pilot build
 
+// Unique ID for this experiment session
+const subject_id = Math.random().toString(36).substring(2, 12);
+
+// Participant code entered by the participant
+let participantCode = '';
+
+const jsPsych = initJsPsych({
+  display_element: document.querySelector('#experiment-root'),
+
+  // Automatic data saving to DataPipe
+  extensions: [
+    {
+      type: jsPsychExtensionPipe,
+      params: {
+        experiment_id: "w7291uYZbckx",
+        filename: () => `${subject_id}.csv`,
+        data_string: () => jsPsych.data.get()
+          .filterCustom(row => row.sound_id !== undefined)
+          .csv()
+      }
+    }
+  ]
+});
 
 const jsPsych = initJsPsych({
   display_element: document.querySelector('#experiment-root'),
