@@ -4,22 +4,20 @@
    24 video+sound clips: 4 videos (flexion/extension × 1 s/3 s) × 3 sonification profiles
    × sound of the SAME movement (MATCH) or of the OPPOSITE movement (MISMATCH).
    Each clip is rated twice (2 blocks of 24, shuffled), plus 3 instructed attention trials.
+   The participant first chooses English or Italian; all texts are in the TEXT dictionary below.
    ===================================================================== */
 
 /* ============================== SETTINGS ============================== */
 
 const DATAPIPE_ID = "w7291uYZbckx";
 
-// Code that switches the session to TEST MODE (link "Research team" on the first page).
+// Code that switches the session to TEST MODE (link "Research team" on the welcome page).
 const TEAM_CODE = "manibus";
 
-// Shown to participants on the last page (for questions or to withdraw their data).
+// Shown to participants (for questions or to withdraw their data).
 const CONTACT_EMAIL = "[contact email]";
 
-const RATING_QUESTION = "How much does the sound seem to be produced by the movement?";
-const RATING_LABELS = { min: "Not at all", max: "Completely" };
 const RATING_POINTS = 7;
-
 const BLOCKS = 2;                       // each clip is rated once per block
 const ATTENTION_TARGETS = [2, 6, 4];    // one attention trial per value ("please select 2" …)
 const INCLUDE_DEMOGRAPHICS = true;
@@ -28,6 +26,174 @@ const VIDEOS = ["FLEX_1s", "EXT_1s", "FLEX_3s", "EXT_3s"];
 const PROFILES = ["FrDISP_AMPcost", "FrV_AMPcost", "FrV_AMPdisp"];
 
 /* ============================ END SETTINGS ============================ */
+
+/* ================================ TEXTS ================================
+   Every text participants see, in English (en) and Italian (it).
+   ${...} parts are filled in automatically.                              */
+const TEXT = {
+  en: {
+    progress: "Progress",
+    continue: "Continue",
+    testBanner: "TEST MODE – data are marked as test",
+    exitTest: "exit test mode",
+    rating_question: "How much does the sound seem to be produced by the movement?",
+    rating_min: "Not at all",
+    rating_max: "Completely",
+    welcome: `
+      <h1>Movement and sound</h1>
+      <p>In this study you will watch short videos of a hand movement, each accompanied by a sound,
+         and rate how much the sound seems to be produced by the movement.</p>
+      <p>It takes about <b>10–15 minutes</b>. Please use <b>headphones</b> and a quiet place, and keep the
+         volume at the same level throughout.</p>
+      <p class="note">You can take part on a computer, tablet or smartphone. On a phone, hold it upright and
+         use Wi-Fi if possible: the videos take about 70 MB.</p>`,
+    testActive: "Test mode is active.",
+    teamLink: "Research team",
+    teamPlaceholder: "Team code",
+    teamButton: "Activate test mode",
+    teamWrong: "Code not recognised.",
+    consent: `
+      <h2>Information and consent</h2>
+      <p>[Placeholder – insert the information sheet and consent text approved by the ethics committee.]</p>
+      <p>Participation is anonymous: we do not ask for your name or any other information that identifies you.</p>`,
+    consentButton: "I agree to take part",
+    screening: `<h2>Before we start</h2><p>Have you already taken part in this study (on this or another device)?</p>`,
+    screeningNo: "No, this is my first time",
+    screeningYes: "Yes, I have already taken part",
+    screeningEnd: `<h2>Thank you!</h2><p>Each person can take part only once, so the study ends here. Thank you for your interest!</p>`,
+    demoTitle: "About you",
+    choose: "choose…",
+    age: "Age (years)",
+    sex: "Sex", sexOptions: { female: "female", male: "male", other: "other", "prefer not to say": "prefer not to say" },
+    hand: "Handedness", handOptions: { "right-handed": "right-handed", "left-handed": "left-handed", ambidextrous: "ambidextrous" },
+    music: "Years of musical training (0 if none)",
+    hearing: "Do you have any known hearing problems?", hearingOptions: { no: "no", yes: "yes", "not sure": "not sure" },
+    volume: `
+      <h2>Sound check</h2>
+      <p>Put on your headphones and play the test sound. Adjust the volume so that it is clearly
+         audible and comfortable, and keep it at this level for the rest of the study.</p>
+      <p class="note">On a phone, make sure silent mode is off.</p>`,
+    volumeButton: "▶ Play test sound",
+    volumeOk: "I can hear it clearly",
+    instructions: (n, q, min, max, pts) => `
+      <h2>Instructions</h2>
+      <p>You will see ${n} short videos of a wrist movement, each with a sound. On each screen:</p>
+      <ol>
+        <li>Press <b>Play</b> to watch the video with its sound. You can play it again if you wish.</li>
+        <li>Answer the question <i>“${q}”</i> on a scale from 1 (<i>${min}</i>) to ${pts} (<i>${max}</i>).</li>
+      </ol>
+      <p>There are no right or wrong answers: go with your impression. Some videos may look or sound alike.</p>
+      <p>Now and then the question will be replaced by a different instruction, so please read it every time.</p>
+      <p>There will be a short break halfway through.</p>`,
+    start: "Start",
+    loading: "Loading the videos…",
+    play: "▶ Play",
+    playAgain: "↻ Play again",
+    next: "Next",
+    attention: t => `For this video, please do not answer the usual question: just select <b>${t}</b> on the scale.`,
+    breakText: `<h2>Short break</h2><p>You are halfway through. Take a short break if you like, then continue.</p>`,
+    feedbackTitle: "Almost done",
+    feedback: "Is there anything you would like to tell us about this session? (optional)",
+    submit: (code, email) => `
+      <h2>Submit your responses</h2>
+      <p>Your participant code is <span class="code">${code}</span>.
+         If you later wish to withdraw your data, send this code to ${email}.</p>
+      <p>Click <b>Submit</b> to save your responses.</p>`,
+    submitButton: "Submit",
+    saving: "Saving your responses… Please do not close this page.",
+    done: (code, email) => `
+      <h2>Thank you!</h2>
+      <p>Your responses have been saved. You can now close this page.</p>
+      <p>Your participant code is <span class="code">${code}</span>.
+         If you later wish to withdraw your data, send this code to ${email}.</p>`,
+    failed: (link, code, email) => `
+      <h2>There was a problem saving your responses</h2>
+      <p>We are sorry. Please ${link("download this file")} and send it to ${email}.</p>
+      <p>Your participant code is <span class="code">${code}</span>.</p>`
+  },
+
+  it: {
+    progress: "Avanzamento",
+    continue: "Continua",
+    testBanner: "MODALITÀ TEST – i dati sono contrassegnati come test",
+    exitTest: "esci dalla modalità test",
+    rating_question: "Quanto ti sembra che il suono sia prodotto dal movimento?",
+    rating_min: "Per niente",
+    rating_max: "Completamente",
+    welcome: `
+      <h1>Movimento e suono</h1>
+      <p>In questo studio guarderai brevi video di un movimento della mano, ciascuno accompagnato da un suono,
+         e valuterai quanto il suono ti sembra prodotto dal movimento.</p>
+      <p>Lo studio dura circa <b>10–15 minuti</b>. Usa le <b>cuffie</b>, mettiti in un luogo tranquillo e
+         mantieni il volume allo stesso livello per tutto il tempo.</p>
+      <p class="note">Puoi partecipare da computer, tablet o smartphone. Se usi il telefono, tienilo in verticale e,
+         se possibile, usa il Wi-Fi: i video occupano circa 70 MB.</p>`,
+    testActive: "La modalità test è attiva.",
+    teamLink: "Gruppo di ricerca",
+    teamPlaceholder: "Codice del gruppo",
+    teamButton: "Attiva modalità test",
+    teamWrong: "Codice non riconosciuto.",
+    consent: `
+      <h2>Informazioni e consenso</h2>
+      <p>[Segnaposto – inserire il foglio informativo e il testo del consenso approvati dal comitato etico.]</p>
+      <p>La partecipazione è anonima: non chiediamo il tuo nome né altre informazioni che possano identificarti.</p>`,
+    consentButton: "Acconsento a partecipare",
+    screening: `<h2>Prima di iniziare</h2><p>Hai già partecipato a questo studio (su questo o su un altro dispositivo)?</p>`,
+    screeningNo: "No, è la prima volta",
+    screeningYes: "Sì, ho già partecipato",
+    screeningEnd: `<h2>Grazie!</h2><p>Ogni persona può partecipare una sola volta, quindi lo studio termina qui. Grazie per l'interesse!</p>`,
+    demoTitle: "Informazioni su di te",
+    choose: "scegli…",
+    age: "Età (anni)",
+    sex: "Sesso", sexOptions: { female: "femmina", male: "maschio", other: "altro", "prefer not to say": "preferisco non rispondere" },
+    hand: "Mano dominante", handOptions: { "right-handed": "destra", "left-handed": "sinistra", ambidextrous: "ambidestro/a" },
+    music: "Anni di formazione musicale (0 se nessuna)",
+    hearing: "Hai problemi di udito noti?", hearingOptions: { no: "no", yes: "sì", "not sure": "non so" },
+    volume: `
+      <h2>Controllo del suono</h2>
+      <p>Indossa le cuffie e riproduci il suono di prova. Regola il volume in modo che sia ben udibile
+         e confortevole, e mantienilo a questo livello per il resto dello studio.</p>
+      <p class="note">Se usi il telefono, assicurati che la modalità silenziosa sia disattivata.</p>`,
+    volumeButton: "▶ Riproduci il suono di prova",
+    volumeOk: "Lo sento chiaramente",
+    instructions: (n, q, min, max, pts) => `
+      <h2>Istruzioni</h2>
+      <p>Vedrai ${n} brevi video di un movimento del polso, ciascuno con un suono. In ogni schermata:</p>
+      <ol>
+        <li>Premi <b>Riproduci</b> per guardare il video con il suo suono. Puoi riguardarlo se vuoi.</li>
+        <li>Rispondi alla domanda <i>“${q}”</i> su una scala da 1 (<i>${min}</i>) a ${pts} (<i>${max}</i>).</li>
+      </ol>
+      <p>Non ci sono risposte giuste o sbagliate: segui la tua impressione. Alcuni video possono sembrare simili tra loro.</p>
+      <p>Ogni tanto la domanda sarà sostituita da un'istruzione diversa, quindi leggila ogni volta.</p>
+      <p>A metà ci sarà una breve pausa.</p>`,
+    start: "Inizia",
+    loading: "Caricamento dei video…",
+    play: "▶ Riproduci",
+    playAgain: "↻ Riproduci di nuovo",
+    next: "Avanti",
+    attention: t => `Per questo video non rispondere alla solita domanda: seleziona semplicemente <b>${t}</b> sulla scala.`,
+    breakText: `<h2>Breve pausa</h2><p>Sei a metà. Se vuoi, fai una breve pausa, poi continua.</p>`,
+    feedbackTitle: "Quasi finito",
+    feedback: "C'è qualcosa che vorresti dirci su questa sessione? (facoltativo)",
+    submit: (code, email) => `
+      <h2>Invia le tue risposte</h2>
+      <p>Il tuo codice partecipante è <span class="code">${code}</span>.
+         Se in futuro vorrai ritirare i tuoi dati, invia questo codice a ${email}.</p>
+      <p>Clicca <b>Invia</b> per salvare le tue risposte.</p>`,
+    submitButton: "Invia",
+    saving: "Salvataggio delle risposte in corso… Non chiudere questa pagina.",
+    done: (code, email) => `
+      <h2>Grazie!</h2>
+      <p>Le tue risposte sono state salvate. Ora puoi chiudere questa pagina.</p>
+      <p>Il tuo codice partecipante è <span class="code">${code}</span>.
+         Se in futuro vorrai ritirare i tuoi dati, invia questo codice a ${email}.</p>`,
+    failed: (link, code, email) => `
+      <h2>Si è verificato un problema nel salvataggio delle risposte</h2>
+      <p>Ci scusiamo. Per favore ${link("scarica questo file")} e invialo a ${email}.</p>
+      <p>Il tuo codice partecipante è <span class="code">${code}</span>.</p>`
+  }
+};
+/* ============================== END TEXTS ============================== */
 
 // ---------- the 24 clips ----------
 const OPPOSITE = { FLEX: "EXT", EXT: "FLEX" };
@@ -59,6 +225,7 @@ const store = {
   del: (s, k) => { try { window[s].removeItem(k); } catch (e) { /* storage unavailable */ } }
 };
 const KEY_TEST = "sonification_test_mode";      // sessionStorage: this tab is in test mode
+const KEY_LANG = "sonification_test_lang";      // sessionStorage: language kept when test mode reloads the page
 const KEY_DONE = "sonification_completed";      // localStorage: study completed on this browser
 
 function randomCode(n = 10) {
@@ -67,73 +234,88 @@ function randomCode(n = 10) {
   crypto.getRandomValues(values);
   return Array.from(values, v => chars[v % chars.length]).join("");
 }
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const TEST_MODE = store.get("sessionStorage", KEY_TEST) === "1";
 const SUBJECT_ID = randomCode();
 const FILENAME = `${TEST_MODE ? "TEST_" : ""}${SUBJECT_ID}.csv`;
 const SAVED_PHASES = ["screening", "demographics", "rating", "attention", "feedback"];
+const ROOT = document.querySelector("#experiment-root");
 
-// ---------- test-mode banner ----------
-if (TEST_MODE) {
-  const banner = document.createElement("div");
-  banner.className = "test-banner";
-  banner.innerHTML = `TEST MODE – data are marked as test · <a href="#" id="exit-test">exit test mode</a>`;
-  document.body.appendChild(banner);
-  banner.querySelector("#exit-test").addEventListener("click", e => {
-    e.preventDefault();
-    store.del("sessionStorage", KEY_TEST);
-    location.reload();
-  });
-}
-
-// ---------- already completed on this browser? (not in test mode) ----------
+// ---------- start ----------
 if (!TEST_MODE && store.get("localStorage", KEY_DONE) === "1") {
-  document.querySelector("#experiment-root").innerHTML = `
+  // already completed on this browser (shown in both languages)
+  ROOT.innerHTML = `
     <section class="instruction-card page-copy">
-      <h2>Thank you!</h2>
-      <p>It looks like this study has already been completed on this device, so it cannot be taken again.</p>
-      <p>If you think this is a mistake, please contact us at ${CONTACT_EMAIL}.</p>
+      <h2>Grazie! · Thank you!</h2>
+      <p>Sembra che questo studio sia già stato completato su questo dispositivo, quindi non è possibile ripeterlo.
+         Se pensi che si tratti di un errore, scrivici a ${CONTACT_EMAIL}.</p>
+      <p>It looks like this study has already been completed on this device, so it cannot be taken again.
+         If you think this is a mistake, please contact us at ${CONTACT_EMAIL}.</p>
     </section>`;
+} else if (TEST_MODE && TEXT[store.get("sessionStorage", KEY_LANG)]) {
+  // test mode was just activated: keep the language chosen before the reload
+  runExperiment(store.get("sessionStorage", KEY_LANG));
 } else {
-  runExperiment();
+  chooseLanguage();
 }
 
-function runExperiment() {
-
-  // Messages shown by the DataPipe extension while/after saving
-  const doneMessage = ok => ok ? `
-    <section class="instruction-card page-copy">
-      <h2>Thank you!</h2>
-      <p>Your responses have been saved. You can now close this page.</p>
-      <p>Your participant code is <span class="code">${SUBJECT_ID}</span>.
-         If you later wish to withdraw your data, send this code to ${CONTACT_EMAIL}.</p>
-    </section>` : `
-    <section class="instruction-card page-copy">
-      <h2>There was a problem saving your responses</h2>
-      <p>We are sorry. Please <a href="data:text/csv;charset=utf-8,${encodeURIComponent(dataString())}"
-         download="${FILENAME}">download this file</a> and send it to ${CONTACT_EMAIL}.</p>
-      <p>Your participant code is <span class="code">${SUBJECT_ID}</span>.</p>
+// ---------- language choice (before jsPsych starts) ----------
+function chooseLanguage() {
+  ROOT.innerHTML = `
+    <section class="instruction-card page-copy center lang-card">
+      <h2>Scegli la lingua · Choose your language</h2>
+      <div class="lang-buttons">
+        <button type="button" class="lang-button" data-lang="it">Italiano</button>
+        <button type="button" class="lang-button" data-lang="en">English</button>
+      </div>
     </section>`;
+  ROOT.querySelectorAll(".lang-button").forEach(btn =>
+    btn.addEventListener("click", () => { ROOT.innerHTML = ""; runExperiment(btn.dataset.lang); }));
+}
 
+function runExperiment(LANG) {
+  const T = TEXT[LANG];
+  document.documentElement.lang = LANG;
+  const card = html => `<section class="instruction-card page-copy">${html}</section>`;
+
+  // ---------- test-mode banner ----------
+  if (TEST_MODE) {
+    const banner = document.createElement("div");
+    banner.className = "test-banner";
+    banner.innerHTML = `${T.testBanner} · <a href="#" id="exit-test">${T.exitTest}</a>`;
+    document.body.appendChild(banner);
+    banner.querySelector("#exit-test").addEventListener("click", e => {
+      e.preventDefault();
+      store.del("sessionStorage", KEY_TEST);
+      store.del("sessionStorage", KEY_LANG);
+      location.reload();
+    });
+  }
+
+  // ---------- DataPipe ----------
+  const downloadLink = label =>
+    `<a href="data:text/csv;charset=utf-8,${encodeURIComponent(dataString())}" download="${FILENAME}">${label}</a>`;
   const pipeParams = {
     experiment_id: DATAPIPE_ID,
     filename: FILENAME,
     data_string: () => dataString(),
-    wait_message: `<section class="instruction-card page-copy"><p>Saving your responses… Please do not close this page.</p></section>`,
-    done_message: doneMessage(true),
+    wait_message: card(`<p>${T.saving}</p>`),
+    done_message: card(T.done(SUBJECT_ID, CONTACT_EMAIL)),
     on_save: result => {
       if (result.ok) {
         if (!TEST_MODE) store.set("localStorage", KEY_DONE, "1");
       } else {
-        pipeParams.done_message = doneMessage(false);
+        pipeParams.done_message = card(T.failed(downloadLink, SUBJECT_ID, CONTACT_EMAIL));
       }
     }
   };
 
   const jsPsych = initJsPsych({
-    display_element: document.querySelector("#experiment-root"),
+    display_element: ROOT,
     show_progress_bar: true,
     auto_update_progress_bar: false,
+    message_progress_bar: T.progress,
     extensions: [{ type: jsPsychExtensionPipe, params: pipeParams }]
   });
   window.jsPsych = jsPsych;   // handy for checks in the browser console
@@ -148,6 +330,7 @@ function runExperiment() {
   jsPsych.data.addProperties({
     subject_id: SUBJECT_ID,
     test_run: TEST_MODE,
+    language: LANG,
     start_time: new Date().toISOString(),
     user_agent: navigator.userAgent
   });
@@ -173,26 +356,18 @@ function runExperiment() {
   // ---------- 1. Welcome (+ research team code) ----------
   timeline.push({
     type: jsPsychHtmlButtonResponse,
-    stimulus: `
-      <section class="instruction-card page-copy">
-        <h1>Movement and sound</h1>
-        <p>In this study you will watch short videos of a hand movement, each accompanied by a sound,
-           and rate how much the sound seems to be produced by the movement.</p>
-        <p>It takes about <b>10–15 minutes</b>. Please use <b>headphones</b> and a quiet place, and keep the
-           volume at the same level throughout.</p>
-        <p class="note">You can take part on a computer, tablet or smartphone. On a phone, hold it upright and
-           use Wi-Fi if possible: the videos take about 70 MB.</p>
-        ${TEST_MODE ? `<p class="note"><b>Test mode is active.</b></p>` : ""}
+    stimulus: card(`
+        ${T.welcome}
+        ${TEST_MODE ? `<p class="note"><b>${T.testActive}</b></p>` : ""}
         <div class="team-box">
-          <a href="#" id="team-link" class="team-link">Research team</a>
+          <a href="#" id="team-link" class="team-link">${T.teamLink}</a>
           <div id="team-form" class="hidden">
-            <input id="team-code" type="password" autocomplete="off" placeholder="Team code" aria-label="Team code">
-            <button id="team-ok" type="button" class="small-button">Activate test mode</button>
+            <input id="team-code" type="password" autocomplete="off" placeholder="${T.teamPlaceholder}" aria-label="${T.teamPlaceholder}">
+            <button id="team-ok" type="button" class="small-button">${T.teamButton}</button>
             <span id="team-msg" class="note"></span>
           </div>
-        </div>
-      </section>`,
-    choices: ["Continue"],
+        </div>`),
+    choices: [T.continue],
     data: { phase: "welcome" },
     on_load: () => {
       startLoading();
@@ -205,9 +380,10 @@ function runExperiment() {
       const activate = () => {
         if (document.querySelector("#team-code").value.trim().toLowerCase() === TEAM_CODE.toLowerCase()) {
           store.set("sessionStorage", KEY_TEST, "1");
+          store.set("sessionStorage", KEY_LANG, LANG);
           location.reload();
         } else {
-          document.querySelector("#team-msg").textContent = "Code not recognised.";
+          document.querySelector("#team-msg").textContent = T.teamWrong;
         }
       };
       document.querySelector("#team-ok").addEventListener("click", activate);
@@ -218,13 +394,8 @@ function runExperiment() {
   // ---------- 2. Consent ----------
   timeline.push({
     type: jsPsychHtmlButtonResponse,
-    stimulus: `
-      <section class="instruction-card page-copy">
-        <h2>Information and consent</h2>
-        <p>[Placeholder – insert the information sheet and consent text approved by the ethics committee.]</p>
-        <p>Participation is anonymous: we do not ask for your name or any other information that identifies you.</p>
-      </section>`,
-    choices: ["I agree to take part"],
+    stimulus: card(T.consent),
+    choices: [T.consentButton],
     data: { phase: "consent" }
   });
 
@@ -232,54 +403,37 @@ function runExperiment() {
   if (!TEST_MODE) {
     timeline.push({
       type: jsPsychHtmlButtonResponse,
-      stimulus: `
-        <section class="instruction-card page-copy">
-          <h2>Before we start</h2>
-          <p>Have you already taken part in this study (on this or another device)?</p>
-        </section>`,
-      choices: ["No, this is my first time", "Yes, I have already taken part"],
+      stimulus: card(T.screening),
+      choices: [T.screeningNo, T.screeningYes],
       data: { phase: "screening" },
       on_finish: data => {
         data.already_participated = data.response === 1;
-        if (data.already_participated) {
-          jsPsych.abortExperiment(`
-            <section class="instruction-card page-copy">
-              <h2>Thank you!</h2>
-              <p>Each person can take part only once, so the study ends here. Thank you for your interest!</p>
-            </section>`);
-        }
+        if (data.already_participated) jsPsych.abortExperiment(card(T.screeningEnd));
       }
     });
   }
 
-  // ---------- 4. Demographics ----------
+  // ---------- 4. Demographics (values are saved in English whatever the language) ----------
   if (INCLUDE_DEMOGRAPHICS) {
+    const options = obj => `<option value="" selected disabled>${T.choose}</option>` +
+      Object.entries(obj).map(([value, label]) => `<option value="${esc(value)}">${label}</option>`).join("");
     timeline.push({
       type: jsPsychSurveyHtmlForm,
-      preamble: `<h2>About you</h2>`,
+      preamble: `<h2>${T.demoTitle}</h2>`,
       html: `
         <div class="form-grid">
-          <label for="age">Age (years)</label>
-          <input id="age" name="age" type="number" min="18" max="99" required>
-          <label for="sex">Sex</label>
-          <select id="sex" name="sex" required>
-            <option value="" selected disabled>choose…</option>
-            <option>female</option><option>male</option><option>other</option><option>prefer not to say</option>
-          </select>
-          <label for="handedness">Handedness</label>
-          <select id="handedness" name="handedness" required>
-            <option value="" selected disabled>choose…</option>
-            <option>right-handed</option><option>left-handed</option><option>ambidextrous</option>
-          </select>
-          <label for="music">Years of musical training (0 if none)</label>
-          <input id="music" name="musical_training_years" type="number" min="0" max="80" required>
-          <label for="hearing">Do you have any known hearing problems?</label>
-          <select id="hearing" name="hearing_problems" required>
-            <option value="" selected disabled>choose…</option>
-            <option>no</option><option>yes</option><option>not sure</option>
-          </select>
+          <label for="age">${T.age}</label>
+          <input id="age" name="age" type="number" inputmode="numeric" min="18" max="99" required>
+          <label for="sex">${T.sex}</label>
+          <select id="sex" name="sex" required>${options(T.sexOptions)}</select>
+          <label for="handedness">${T.hand}</label>
+          <select id="handedness" name="handedness" required>${options(T.handOptions)}</select>
+          <label for="music">${T.music}</label>
+          <input id="music" name="musical_training_years" type="number" inputmode="numeric" min="0" max="80" required>
+          <label for="hearing">${T.hearing}</label>
+          <select id="hearing" name="hearing_problems" required>${options(T.hearingOptions)}</select>
         </div>`,
-      button_label: "Continue",
+      button_label: T.continue,
       data: { phase: "demographics" },
       on_finish: data => { Object.assign(data, data.response); delete data.response; }
     });
@@ -288,15 +442,9 @@ function runExperiment() {
   // ---------- 5. Volume check ----------
   timeline.push({
     type: jsPsychHtmlButtonResponse,
-    stimulus: `
-      <section class="instruction-card page-copy">
-        <h2>Sound check</h2>
-        <p>Put on your headphones and play the test sound. Adjust the volume so that it is clearly
-           audible and comfortable, and keep it at this level for the rest of the study.</p>
-        <p class="note">On a phone, make sure silent mode is off.</p>
-        <p class="center"><button id="vol-btn" class="audio-play-button" type="button">▶ Play test sound</button></p>
-      </section>`,
-    choices: ["I can hear it clearly"],
+    stimulus: card(`${T.volume}
+        <p class="center"><button id="vol-btn" class="audio-play-button" type="button">${T.volumeButton}</button></p>`),
+    choices: [T.volumeOk],
     data: { phase: "volume_check" },
     on_load: () => {
       const btn = document.querySelector("#jspsych-html-button-response-btngroup button");
@@ -313,27 +461,15 @@ function runExperiment() {
   const nTrials = nRating + ATTENTION_TARGETS.length;
   timeline.push({
     type: jsPsychHtmlButtonResponse,
-    stimulus: `
-      <section class="instruction-card page-copy">
-        <h2>Instructions</h2>
-        <p>You will see ${nTrials} short videos of a wrist movement, each with a sound. On each screen:</p>
-        <ol>
-          <li>Press <b>Play</b> to watch the video with its sound. You can play it again if you wish.</li>
-          <li>Answer the question <i>“${RATING_QUESTION}”</i> on a scale from
-              1 (<i>${RATING_LABELS.min}</i>) to ${RATING_POINTS} (<i>${RATING_LABELS.max}</i>).</li>
-        </ol>
-        <p>There are no right or wrong answers: go with your impression. Some videos may look or sound alike.</p>
-        <p>Now and then the question will be replaced by a different instruction, so please read it every time.</p>
-        <p>There will be a short break halfway through.</p>
-      </section>`,
-    choices: ["Start"],
+    stimulus: card(T.instructions(nTrials, T.rating_question, T.rating_min, T.rating_max, RATING_POINTS)),
+    choices: [T.start],
     data: { phase: "instructions" }
   });
 
   // ---------- 7. Wait until the clips are loaded ----------
   timeline.push({
     type: jsPsychHtmlKeyboardResponse,
-    stimulus: `<section class="instruction-card page-copy center"><p>Loading the videos… <span id="load-count"></span></p></section>`,
+    stimulus: `<section class="instruction-card page-copy center"><p>${T.loading} <span id="load-count"></span></p></section>`,
     choices: "NO_KEYS",
     data: { phase: "loading" },
     on_load: () => {
@@ -363,19 +499,17 @@ function runExperiment() {
       stimulus: () => {
         const scale = Array.from({ length: RATING_POINTS }, (_, k) => `
           <label class="rating-point"><input type="radio" name="rating" value="${k + 1}" disabled><span>${k + 1}</span></label>`).join("");
-        const question = opts.phase === "attention"
-          ? `For this video, please do not answer the usual question: just select <b>${opts.attention_target}</b> on the scale.`
-          : RATING_QUESTION;
+        const question = opts.phase === "attention" ? T.attention(opts.attention_target) : T.rating_question;
         return `
           <section class="instruction-card trial-card">
             <div class="video-box"><video id="clip" playsinline preload="auto" src="${clipSrc(clip.file)}"></video></div>
-            <p class="center"><button id="play-btn" class="audio-play-button" type="button">▶ Play</button></p>
+            <p class="center"><button id="play-btn" class="audio-play-button" type="button">${T.play}</button></p>
             <p class="question">${question}</p>
             <div class="rating-scale">
               <div class="rating-points">${scale}</div>
-              <div class="rating-ends"><span>1 = ${RATING_LABELS.min}</span><span>${RATING_POINTS} = ${RATING_LABELS.max}</span></div>
+              <div class="rating-ends"><span>1 = ${T.rating_min}</span><span>${RATING_POINTS} = ${T.rating_max}</span></div>
             </div>
-            <button id="next-btn" class="next-trial" type="button" disabled>Next</button>
+            <button id="next-btn" class="next-trial" type="button" disabled>${T.next}</button>
           </section>`;
       },
       on_load: () => {
@@ -395,7 +529,7 @@ function runExperiment() {
           st.fullPlays++;
           if (st.firstEnd === null) st.firstEnd = performance.now();
           play.disabled = false;
-          play.textContent = "↻ Play again";
+          play.textContent = T.playAgain;
           radios.forEach(r => (r.disabled = false));
         });
         radios.forEach(r => r.addEventListener("change", () => {
@@ -464,9 +598,8 @@ function runExperiment() {
     if (i > 0 && item.block !== sequence[i - 1].block) {
       timeline.push({
         type: jsPsychHtmlButtonResponse,
-        stimulus: `<section class="instruction-card page-copy center"><h2>Short break</h2>
-                   <p>You are halfway through. Take a short break if you like, then continue.</p></section>`,
-        choices: ["Continue"],
+        stimulus: `<section class="instruction-card page-copy center">${T.breakText}</section>`,
+        choices: [T.continue],
         data: { phase: "break" }
       });
     }
@@ -479,11 +612,9 @@ function runExperiment() {
   // ---------- 9. Optional comments ----------
   timeline.push({
     type: jsPsychSurveyHtmlForm,
-    preamble: `<h2>Almost done</h2>`,
-    html: `
-      <p>Is there anything you would like to tell us about this session? (optional)</p>
-      <textarea name="comments" rows="4" class="comment-box"></textarea>`,
-    button_label: "Continue",
+    preamble: `<h2>${T.feedbackTitle}</h2>`,
+    html: `<p>${T.feedback}</p><textarea name="comments" rows="4" class="comment-box"></textarea>`,
+    button_label: T.continue,
     data: { phase: "feedback" },
     on_finish: data => { data.comments = data.response.comments; delete data.response; }
   });
@@ -491,14 +622,8 @@ function runExperiment() {
   // ---------- 10. Submit ----------
   timeline.push({
     type: jsPsychHtmlButtonResponse,
-    stimulus: `
-      <section class="instruction-card page-copy">
-        <h2>Submit your responses</h2>
-        <p>Your participant code is <span class="code">${SUBJECT_ID}</span>.
-           If you later wish to withdraw your data, send this code to ${CONTACT_EMAIL}.</p>
-        <p>Click <b>Submit</b> to save your responses.</p>
-      </section>`,
-    choices: ["Submit"],
+    stimulus: card(T.submit(SUBJECT_ID, CONTACT_EMAIL)),
+    choices: [T.submitButton],
     data: { phase: "submit" }
   });
 

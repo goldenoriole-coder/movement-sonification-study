@@ -9,9 +9,15 @@
 - The participant must watch each clip to the end once before rating, and may replay it.
 
 ## Participant flow
-Welcome → consent (placeholder) → "Have you already taken part?" → demographics → sound check →
+Language choice (Italiano / English) → welcome → consent (placeholder) → "Have you already taken part?" → demographics → sound check →
 instructions → (wait until the videos are loaded) → 24 trials → break → 24 trials (+ 3 attention trials) →
 optional comments → Submit (saves to OSF via DataPipe) → thank-you page with the participant code.
+
+## Languages
+The first screen asks the participant to choose Italian or English; everything after that, including the saving
+and thank-you messages, is shown in that language. All participant texts are in the `TEXT` dictionary at the top
+of `experiment.js` (`en` and `it`), so wording can be changed there. The chosen language is saved in the
+`language` column (`it`/`en`). Demographic answers are always saved in English (e.g. `female`), whatever the language.
 
 ## Phones and tablets
 The layout adapts to phones (checked at 360×740 and 390×844 px, upright and sideways): every trial screen fits
@@ -24,7 +30,7 @@ No name or identifying data are collected. Each session gets a random 10-charact
 used as the file name in OSF and shown to the participant at the end, so they can ask to withdraw their data.
 
 ## Test mode (one link for everybody)
-On the first page, click the faint **"Research team"** link and enter the team code (`manibus`, set in `TEAM_CODE`).
+On the welcome page, click the blue **"Research team"** / **"Gruppo di ricerca"** link and enter the team code (`manibus`, set in `TEAM_CODE`).
 The page reloads in test mode: an orange "TEST MODE" label appears, the "already taken part?" question and the
 "already completed on this device" block are skipped, and the data are saved as `TEST_<code>.csv` with `test_run = true`.
 Everything else (all 51 trials, attention checks) is exactly as for participants.
@@ -41,9 +47,9 @@ Test mode lasts until the browser tab is closed (or "exit test mode" is clicked)
 The last page tells the participant there was a problem and offers their data as a file to download and email.
 
 ## Settings (top of experiment.js)
-`DATAPIPE_ID`, `TEAM_CODE`, `CONTACT_EMAIL` (**fill in before going online**), `RATING_QUESTION`, `RATING_LABELS`,
-`BLOCKS`, `ATTENTION_TARGETS`, `INCLUDE_DEMOGRAPHICS`.
-Also replace the consent placeholder text (section "2. Consent").
+`DATAPIPE_ID`, `TEAM_CODE`, `CONTACT_EMAIL` (**fill in before going online**), `BLOCKS`, `ATTENTION_TARGETS`,
+`INCLUDE_DEMOGRAPHICS`. The rating question, the scale labels and the consent text (**replace the placeholder in
+both languages**) are in the `TEXT` dictionary.
 
 ## Data (one CSV per participant in OSF)
 | `phase` | content |
@@ -57,7 +63,7 @@ Also replace the consent placeholder text (section "2. Consent").
 Rating/attention columns: `trial_number`, `block` (1/2), `clip_id`, `video_movement`, `duration`, `sound_movement`,
 `profile`, `congruent` (true = MATCH), `rating` (1–7), `rating_rt_ms` (from the end of the first viewing to the last
 click on the scale), `trial_duration_ms`, `n_play_clicks`, `n_full_views`.
-Every row also has `subject_id`, `test_run`, `start_time`, `user_agent`.
+Every row also has `subject_id`, `test_run`, `language`, `start_time`, `user_agent`.
 
 ## Stimuli
 `stimuli/clips/` – the 24 clips (12 matched = colleagues' files, renamed only; 12 mismatched).
@@ -66,4 +72,4 @@ replace `stimuli/clips/MATCH_video-FLEX_3s_sound-FLEX_3s_FrDISP_AMPcost.mp4` wit
 
 ## Uploading to GitHub
 Replace the repository contents with this folder. The clips are 2–4.5 MB each (72 MB in total), within GitHub's limits.
-After uploading, reload with Ctrl+Shift+R (or raise the `?v=3` numbers in index.html) so browsers fetch the new version.
+After uploading, reload with Ctrl+Shift+R (or raise the `?v=4` numbers in index.html) so browsers fetch the new version.

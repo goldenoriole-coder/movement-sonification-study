@@ -14,12 +14,19 @@ h1, h2 { line-height: 1.25; }
 .note { color: #4a5b6b; font-size: .94rem; }
 .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; background: #edf2f7; padding: 2px 8px; border-radius: 6px; letter-spacing: .05em; white-space: nowrap; }
 
+/* language choice */
+.lang-card h2 { margin-bottom: 20px; }
+.lang-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.lang-button { min-width: 150px; min-height: 52px; padding: 12px 24px; font-size: 1.1rem; font-weight: 600; border: 2px solid #1768b1;
+               background: #fff; color: #1768b1; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.lang-button:hover { background: #edf6ff; }
+
 /* standard jsPsych buttons: comfortable to tap */
 .jspsych-btn { min-height: 44px; padding: 10px 22px; font-size: 1rem; }
 
 /* research-team link on the welcome page */
 .team-box { margin-top: 28px; font-size: .9rem; }
-.team-link { color: #8a98a8; text-decoration: none; }
+.team-link { color: #1768b1; font-weight: 600; text-decoration: none; }
 .team-link:hover { text-decoration: underline; }
 #team-form { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 #team-form input { padding: 8px 10px; border: 1px solid #aebdcb; border-radius: 6px; font-size: 16px; }
