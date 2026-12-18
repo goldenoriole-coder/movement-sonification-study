@@ -15,7 +15,7 @@ const DATAPIPE_ID = "w7291uYZbckx";
 const TEAM_CODE = "manibus";
 
 // Shown to participants (for questions or to withdraw their data).
-const CONTACT_EMAIL = "[contact email]";
+const CONTACT_EMAIL = "ekaterina.ivanova@unito.it";
 
 const RATING_POINTS = 7;
 const BLOCKS = 2;                       // each clip is rated once per block
@@ -54,7 +54,6 @@ const TEXT = {
     teamWrong: "Code not recognised.",
     consent: `
       <h2>Information and consent</h2>
-      <p>[Placeholder – insert the information sheet and consent text approved by the ethics committee.]</p>
       <p>Participation is anonymous: we do not ask for your name or any other information that identifies you.</p>`,
     consentButton: "I agree to take part",
     screening: `<h2>Before we start</h2><p>Have you already taken part in this study (on this or another device)?</p>`,
@@ -135,7 +134,6 @@ const TEXT = {
     teamWrong: "Codice non riconosciuto.",
     consent: `
       <h2>Informazioni e consenso</h2>
-      <p>[Segnaposto – inserire il foglio informativo e il testo del consenso approvati dal comitato etico.]</p>
       <p>La partecipazione è anonima: non chiediamo il tuo nome né altre informazioni che possano identificarti.</p>`,
     consentButton: "Acconsento a partecipare",
     screening: `<h2>Prima di iniziare</h2><p>Hai già partecipato a questo studio (su questo o su un altro dispositivo)?</p>`,
